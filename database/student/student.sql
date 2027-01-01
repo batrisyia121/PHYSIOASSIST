@@ -1,3 +1,12 @@
+- PHYSIO ASSIST DATABASE
+-- ==========================================
+
+CREATE DATABASE IF NOT EXISTS physioassist_db;
+
+USE physioassist_db;
+
+
+-- ==========================================
 -- TABLE 1: STUDENTS
 -- Used by Login, Signup and My Profile
 -- ==========================================
@@ -16,3 +25,4 @@ CREATE TABLE students (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP
 );
+
