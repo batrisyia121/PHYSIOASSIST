@@ -1,28 +1,15 @@
-- PHYSIO ASSIST DATABASE
+TABLE 2: PASSWORD RESET TOKENS
+-- Used by Forgot Password
 -- ==========================================
 
-CREATE DATABASE IF NOT EXISTS physioassist_db;
-
-USE physioassist_db;
-
-
--- ==========================================
--- TABLE 1: STUDENTS
--- Used by Login, Signup and My Profile
--- ==========================================
-
-CREATE TABLE students (
-    student_id INT AUTO_INCREMENT PRIMARY KEY,
-    matric_no VARCHAR(20) NOT NULL UNIQUE,
-    full_name VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    faculty VARCHAR(100),
-    phone VARCHAR(20),
-    gender VARCHAR(20),
-    address TEXT,
+CREATE TABLE password_reset_tokens (
+    reset_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    token VARCHAR(255) NOT NULL,
+    expires_at DATETIME NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP
-);
 
+    FOREIGN KEY (student_id)
+        REFERENCES students(student_id)
+        ON DELETE CASCADE
+);
